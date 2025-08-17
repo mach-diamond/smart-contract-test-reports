@@ -1,0 +1,327 @@
+Test Report - Tue Feb  4 09:55:18 EST 2025
+Test Scenario: T6 - Amortized Payment Contract Flow
+----------------------------------------
+Test Summary:
+Status: Running
+Steps:
+----------------------------------------
+Step: Contract Initialization
+Status: SUCCESS
+Console Output:
+
+
+INFO: Loading Wallet...
+User Address: addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y
+Payment Credential: a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a
+Loading datum from: tests/data/T6-datum.json
+INFO: Defining Base Asset
+Metadata: {
+  name: 'CollateralToken',
+  description: 'A derivate asset representing the SELL side of a financed asset',
+  base_asset: {
+    policy: '',
+    asset_name: 'TestToken',
+    quantity: 1,
+    policy_id: undefined
+  },
+  platform: 'MintMatrix.io',
+  contract_version: 1,
+  image: '',
+  mediaType: ''
+}
+Base Token:
+name: TestToken
+policy: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368
+asset: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e
+quantity: 1
+INFO: Querying UTXO inputs
+Base Asset UTXO (Script):
+{
+  txHash: '7f4f501e99393de6bfde0a81a68016a3e5bf6eb6c0c438726f82872084ff323d',
+  outputIndex: 3,
+  address: 'addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y',
+  assets: {
+    lovelace: 3963280829n,
+    f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e: 903n,
+    '93a20cc6f704e38780984b9f345ddda8e84e2b282e150c51ce12b67d54657374546f6b656e': 999n,
+    '73fe8d3fc3cc39f5e930db8f724162a4b904f08e3adbec995d5ad56b54657374546f6b656e': 999n,
+    '3e7568ce2be09a21db0006d71426d4c74d3ec2354d8a47fd7349a3a954657374546f6b656e': 999n
+  },
+  datumHash: undefined,
+  datum: undefined,
+  scriptRef: undefined
+}
+INFO: Parameterizing Contracts
+INFO: Defining Derivative Asset
+Collateral Token:
+name: CollateralToken
+policy: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c9
+asset: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c9436f6c6c61746572616c546f6b656e
+quantity: 1
+INFO: Configuring Datum
+Contract Initialization State:
+{
+  buyer: 'a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: 1n
+  },
+  terms: {
+    principal: 30000000n,
+    apr: 51750000n,
+    frequency: 105189n,
+    installments: 3n,
+    time: null,
+    fees: {
+      late_fee: 0n,
+      transfer_fee_seller: 0n,
+      transfer_fee_buyer: 5000000n,
+      referral_fee: 0n,
+      referral_fee_addr: null
+    }
+  },
+  balance: 30000000n,
+  last_payment: null
+}
+INFO: Building the TX
+INFO: Requesting TX signature
+INFO: Attempting to submit the transaction
+TX Hash: fc15bfb91a01a482977225479f93224a347b88f6fd97a95a63761b84a3e330e6
+Contract Successfully Initialized
+Contract data stored at: data/contracts/addr_test1wptgz5447w2rxle9u7zuj7exn8llz9cpqahrt0kcvan88jgzpfegc
+Contract Address: addr_test1wptgz5447w2rxle9u7zuj7exn8llz9cpqahrt0kcvan88jgzpfegc
+Contract Policy: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c9
+INFO: Awaiting TX Settlement...
+(FiberFailure) (FiberFailure) KupmiosError: RequestError: Transport error (GET https://dmtr_kupo12e3nv7p4gdtrwujyfar8zctzwfn4jttcddns8q7ejq.preview-v2.kupo-m1.demeter.run/matches/*@fc15bfb91a01a482977225479f93224a347b88f6fd97a95a63761b84a3e330e6)
+    at Object.onFailure (file:///Users/mach1337/Documents/MintMatrix/Development/Smart%20Contracts/asset-transfer/src/node_modules/.pnpm/@lucid-evolution+provider@0.1.84_@harmoniclabs+bytestring@1.0.0_@harmoniclabs+cbor@1.3.0_@har_mtfyu7ryknf3i25xppomdo4ava/node_modules/@lucid-evolution/provider/dist/index.js:873:35)
+    at cause (/Users/mach1337/Documents/MintMatrix/Development/Smart Contracts/asset-transfer/src/node_modules/.pnpm/effect@3.12.0/node_modules/effect/src/internal/core.ts:936:24)
+Details: Transaction completed successfully
+----------------------------------------
+Step: Contract Accept
+Status: SUCCESS
+Console Output:
+
+
+INFO: Loading Wallet...
+User Address: addr_test1qzt295c92sj4pvjg7wmed6flu92qqr59n53js5pd8493wep3a2n64x38dnqun6vnlje03nyw8zx9ncvu9cwc707f0rnsud0ftd
+Payment Credential: 96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764
+INFO: Loading Contract...
+Contract Address: addr_test1wptgz5447w2rxle9u7zuj7exn8llz9cpqahrt0kcvan88jgzpfegc
+Current Contract State:
+{
+  buyer: 'a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: '1'
+  },
+  terms: {
+    principal: '30000000',
+    apr: '51750000',
+    frequency: '105189',
+    installments: '3',
+    time: null,
+    fees: {
+      late_fee: '0',
+      transfer_fee_seller: '0',
+      transfer_fee_buyer: '5000000',
+      referral_fee: '0',
+      referral_fee_addr: null
+    }
+  },
+  balance: '30000000',
+  last_payment: null
+}
+INFO: Calculating payment 
+First Payment (ADA): 10.999689
+Interest on Principal (ADA): 1.475915
+'TX Validity Start: 1738680938706
+'TX Validity End: 1738681838706
+INFO: Defining Base Asset
+Base Token:
+name: 54657374546f6b656e
+policy: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368
+asset: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e
+quantity: 1
+INFO: Defining Derivative Asset
+Metadata: {
+  name: 'LiabilityToken',
+  description: 'A derivate asset representing the BUY side of a financed asset',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: '1'
+  },
+  platform: 'MintMatrix.io',
+  contract_version: 1,
+  image: '',
+  mediaType: ''
+}
+Liability Token:
+name: LiabilityToken
+policy: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c9
+asset: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c94c696162696c697479546f6b656e
+quantity: 1
+INFO: Querying UTXO inputs
+Base Asset UTXO (Script):
+{
+  txHash: 'fc15bfb91a01a482977225479f93224a347b88f6fd97a95a63761b84a3e330e6',
+  outputIndex: 0,
+  address: 'addr_test1wptgz5447w2rxle9u7zuj7exn8llz9cpqahrt0kcvan88jgzpfegc',
+  assets: {
+    lovelace: 1633490n,
+    f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e: 1n
+  },
+  datumHash: undefined,
+  datum: 'd8799fd8799f581ca7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93affd8799f581cf015b9d74fa095feac57f8048dc342daa77aa102f58c035fab9733684954657374546f6b656e01ffd8799f1a01c9c3801a0315a4701a00019ae503d87a80d8799f00001a004c4b4000d87a80ffff1a01c9c380d87a80ff',
+  scriptRef: undefined
+}
+INFO: Configuring Datum
+Proposed Contract State:
+{
+  buyer: '96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: 1n
+  },
+  terms: {
+    principal: 30000000n,
+    apr: 51750000n,
+    frequency: 105189n,
+    installments: 3n,
+    time: 1738680938706n,
+    fees: {
+      late_fee: 0n,
+      transfer_fee_seller: 0n,
+      transfer_fee_buyer: 0n,
+      referral_fee: 0n,
+      referral_fee_addr: null
+    }
+  },
+  balance: 19000311n,
+  last_payment: { amount: 12475604n, time: 1738680938706n }
+}
+INFO: Building the TX
+INFO: Extending TX to Include Transfer Fee Payment
+(FiberFailure) TxBuilderError: { Complete: "failed script execution Spend[1] the validator crashed / exited prematurely Trace Spend Pre-Amble Complete Trace Spend Action: Buyer->Accept Trace 1475915 Trace Validator returned false" }
+    at completeTxError (file:///Users/mach1337/Documents/MintMatrix/Development/Smart%20Contracts/asset-transfer/src/node_modules/.pnpm/@lucid-evolution+lucid@0.4.18_@harmoniclabs+bytestring@1.0.0_@harmoniclabs+cbor@1.3.0_@harmon_52vlo66dqgfzxmqbubknpmiacy/node_modules/@lucid-evolution/lucid/dist/index.js:1331:34)
+    at catch (file:///Users/mach1337/Documents/MintMatrix/Development/Smart%20Contracts/asset-transfer/src/node_modules/.pnpm/@lucid-evolution+lucid@0.4.18_@harmoniclabs+bytestring@1.0.0_@harmoniclabs+cbor@1.3.0_@harmon_52vlo66dqgfzxmqbubknpmiacy/node_modules/@lucid-evolution/lucid/dist/index.js:1730:23)
+    at /Users/mach1337/Documents/MintMatrix/Development/Smart Contracts/asset-transfer/src/node_modules/.pnpm/effect@3.10.19/node_modules/effect/src/internal/core-effect.ts:107:21
+Details: Expected validator rejection
+----------------------------------------
+Step: Contract Accept
+Status: SUCCESS
+Console Output:
+
+
+INFO: Loading Wallet...
+User Address: addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y
+Payment Credential: a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a
+INFO: Loading Contract...
+Contract Address: addr_test1wptgz5447w2rxle9u7zuj7exn8llz9cpqahrt0kcvan88jgzpfegc
+Current Contract State:
+{
+  buyer: 'a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: '1'
+  },
+  terms: {
+    principal: '30000000',
+    apr: '51750000',
+    frequency: '105189',
+    installments: '3',
+    time: null,
+    fees: {
+      late_fee: '0',
+      transfer_fee_seller: '0',
+      transfer_fee_buyer: '5000000',
+      referral_fee: '0',
+      referral_fee_addr: null
+    }
+  },
+  balance: '30000000',
+  last_payment: null
+}
+INFO: Calculating payment 
+First Payment (ADA): 10.999689
+Interest on Principal (ADA): 1.475915
+'TX Validity Start: 1738680965534
+'TX Validity End: 1738681865534
+INFO: Defining Base Asset
+Base Token:
+name: 54657374546f6b656e
+policy: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368
+asset: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e
+quantity: 1
+INFO: Defining Derivative Asset
+Metadata: {
+  name: 'LiabilityToken',
+  description: 'A derivate asset representing the BUY side of a financed asset',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: '1'
+  },
+  platform: 'MintMatrix.io',
+  contract_version: 1,
+  image: '',
+  mediaType: ''
+}
+Liability Token:
+name: LiabilityToken
+policy: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c9
+asset: 568152b5f394337f25e785c97b2699fff11701076e35bed8676673c94c696162696c697479546f6b656e
+quantity: 1
+INFO: Querying UTXO inputs
+Base Asset UTXO (Script):
+{
+  txHash: 'fc15bfb91a01a482977225479f93224a347b88f6fd97a95a63761b84a3e330e6',
+  outputIndex: 0,
+  address: 'addr_test1wptgz5447w2rxle9u7zuj7exn8llz9cpqahrt0kcvan88jgzpfegc',
+  assets: {
+    lovelace: 1633490n,
+    f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e: 1n
+  },
+  datumHash: undefined,
+  datum: 'd8799fd8799f581ca7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93affd8799f581cf015b9d74fa095feac57f8048dc342daa77aa102f58c035fab9733684954657374546f6b656e01ffd8799f1a01c9c3801a0315a4701a00019ae503d87a80d8799f00001a004c4b4000d87a80ffff1a01c9c380d87a80ff',
+  scriptRef: undefined
+}
+INFO: Configuring Datum
+Proposed Contract State:
+{
+  buyer: 'a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: 1n
+  },
+  terms: {
+    principal: 30000000n,
+    apr: 51750000n,
+    frequency: 105189n,
+    installments: 3n,
+    time: 1738680965534n,
+    fees: {
+      late_fee: 0n,
+      transfer_fee_seller: 0n,
+      transfer_fee_buyer: 0n,
+      referral_fee: 0n,
+      referral_fee_addr: null
+    }
+  },
+  balance: 19000311n,
+  last_payment: { amount: 12475604n, time: 1738680965534n }
+}
+INFO: Building the TX
+INFO: Extending TX to Include Transfer Fee Payment
+INFO: Requesting TX signature
+INFO: Attempting to submit the transaction
+TX Hash: efeab94820275c47a21e3a876cd10bf81e2da7b519d033d9696140b983fe349a
+INFO: Awaiting TX Settlement...
+TX Settled: true
+Details: Transaction completed successfully
+----------------------------------------

@@ -1,0 +1,320 @@
+Test Report - Sat Jan 11 19:16:09 EST 2025
+Test Scenario: T2 - Contract Init, Accept, Default
+----------------------------------------
+Test Summary:
+Status: Running
+Steps:
+----------------------------------------
+Step: Contract Initialization
+Status: SUCCESS
+Console Output:
+
+
+INFO: Loading Wallet...
+User Address: addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y
+Payment Credential: a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a
+Loading datum from: tests/data/T2-datum.json
+INFO: Defining Base Asset
+Metadata: {
+  name: 'CollateralToken',
+  description: 'A derivate asset representing the SELL side of a financed asset',
+  base_asset: {
+    policy: '',
+    asset_name: 'TestToken',
+    quantity: 1,
+    policy_id: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368'
+  },
+  platform: 'MintMatrix.io',
+  contract_version: 1,
+  image: '',
+  mediaType: ''
+}
+Base Token:
+name: TestToken
+policy: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368
+asset: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e
+quantity: 1
+INFO: Querying UTXO inputs
+Base Asset UTXO (Script):
+{
+  txHash: 'b3b3b8e38d128a977e710e5f827046a9c7cae287e96b58a2553d6eb638d9e6d3',
+  outputIndex: 1,
+  address: 'addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y',
+  assets: {
+    lovelace: 1159390n,
+    f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e: 1n
+  },
+  datumHash: undefined,
+  datum: undefined,
+  scriptRef: undefined
+}
+INFO: Parameterizing Contracts
+INFO: Defining Derivative Asset
+Collateral Token:
+name: CollateralToken
+policy: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82
+asset: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82436f6c6c61746572616c546f6b656e
+quantity: 1
+INFO: Configuring Datum
+Contract Initialization State:
+{
+  buyer: null,
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: 1n
+  },
+  terms: {
+    principal: 100000000n,
+    apr: 800n,
+    frequency: 525600n,
+    installments: 10n,
+    time: null,
+    fees: {
+      late_fee: 5000000n,
+      transfer_fee_seller: 0n,
+      transfer_fee_buyer: 0n,
+      referral_fee: 0n,
+      referral_fee_addr: null
+    }
+  },
+  balance: 100000000n,
+  last_payment: null
+}
+INFO: Building the TX
+INFO: Requesting TX signature
+INFO: Attempting to submit the transaction
+TX Hash: f6d23afe99f95dcb0e76ad385cb240ce80ecb1da8f7fdab9796a92447ca8a329
+Contract Successfully Initialized
+Contract data stored at: data/contracts/addr_test1wr2epdfncjqzd27l2gc4rrtjukycqyacgyz8cvrxhuhhmqs3amznn
+Contract Address: addr_test1wr2epdfncjqzd27l2gc4rrtjukycqyacgyz8cvrxhuhhmqs3amznn
+Contract Policy: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82
+INFO: Awaiting TX Settlement...
+TX Settled: true
+Details: Transaction completed successfully
+----------------------------------------
+Step: Contract Accept
+Status: SUCCESS
+Console Output:
+
+
+INFO: Loading Wallet...
+User Address: addr_test1qzt295c92sj4pvjg7wmed6flu92qqr59n53js5pd8493wep3a2n64x38dnqun6vnlje03nyw8zx9ncvu9cwc707f0rnsud0ftd
+Payment Credential: 96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764
+INFO: Loading Contract...
+Contract Address: addr_test1wr2epdfncjqzd27l2gc4rrtjukycqyacgyz8cvrxhuhhmqs3amznn
+Current Contract State:
+{
+  buyer: null,
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: '1'
+  },
+  terms: {
+    principal: '100000000',
+    apr: '800',
+    frequency: '525600',
+    installments: '10',
+    time: null,
+    fees: {
+      late_fee: '5000000',
+      transfer_fee_seller: '0',
+      transfer_fee_buyer: '0',
+      referral_fee: '0',
+      referral_fee_addr: null
+    }
+  },
+  balance: '100000000',
+  last_payment: null
+}
+'TX Validity Start: 1736640969331
+'TX Validity End: 1736641869331
+INFO: Defining Base Asset
+Base Token:
+name: 54657374546f6b656e
+policy: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368
+asset: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e
+quantity: 1
+INFO: Defining Derivative Asset
+Metadata: {
+  name: 'LiabilityToken',
+  description: 'A derivate asset representing the BUY side of a financed asset',
+  base_asset: {
+    policy: '',
+    asset_name: '54657374546f6b656e',
+    quantity: '1',
+    policy_id: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368'
+  },
+  platform: 'MintMatrix.io',
+  contract_version: 1,
+  image: '',
+  mediaType: ''
+}
+Liability Token:
+name: LiabilityToken
+policy: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82
+asset: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d824c696162696c697479546f6b656e
+quantity: 1
+INFO: Querying UTXO inputs
+Base Asset UTXO (Script):
+{
+  txHash: 'f6d23afe99f95dcb0e76ad385cb240ce80ecb1da8f7fdab9796a92447ca8a329',
+  outputIndex: 0,
+  address: 'addr_test1wr2epdfncjqzd27l2gc4rrtjukycqyacgyz8cvrxhuhhmqs3amznn',
+  assets: {
+    lovelace: 1491260n,
+    f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e: 1n
+  },
+  datumHash: undefined,
+  datum: 'd8799fd87a80d8799f581cf015b9d74fa095feac57f8048dc342daa77aa102f58c035fab9733684954657374546f6b656e01ffd8799f1a05f5e1001903201a000805200ad87a80d8799f1a004c4b40000000d87a80ffff1a05f5e100d87a80ff',
+  scriptRef: undefined
+}
+INFO: Configuring Datum
+Proposed Contract State:
+{
+  buyer: '96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: 1n
+  },
+  terms: {
+    principal: 100000000n,
+    apr: 800n,
+    frequency: 525600n,
+    installments: 10n,
+    time: 1736640969331n,
+    fees: {
+      late_fee: 5000000n,
+      transfer_fee_seller: 0n,
+      transfer_fee_buyer: 0n,
+      referral_fee: 0n,
+      referral_fee_addr: null
+    }
+  },
+  balance: 90000000n,
+  last_payment: { amount: 10000000n, time: 1736640969331n }
+}
+INFO: Building the TX
+INFO: Requesting TX signature
+INFO: Attempting to submit the transaction
+TX Hash: 3ad317745d2e3a997c3aa3519e629af72ebe7f56a663eaa9da91f6805de5d6f1
+INFO: Awaiting TX Settlement...
+TX Settled: true
+Details: Transaction completed successfully
+----------------------------------------
+Step: Contract Default
+Status: SUCCESS
+Console Output:
+
+
+INFO: Loading Wallet...
+User Address: addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y
+Payment Credential: a7a37b1bfccaeac8e2d95c52fae0bbbb411a529abea48a1057b4e93a
+INFO: Loading Contract...
+Contract Address: addr_test1wr2epdfncjqzd27l2gc4rrtjukycqyacgyz8cvrxhuhhmqs3amznn
+Current Contract State:
+{
+  buyer: '96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: '1'
+  },
+  terms: {
+    principal: '100000000',
+    apr: '800',
+    frequency: '525600',
+    installments: '10',
+    time: '1736640969331',
+    fees: {
+      late_fee: '5000000',
+      transfer_fee_seller: '0',
+      transfer_fee_buyer: '0',
+      referral_fee: '0',
+      referral_fee_addr: null
+    }
+  },
+  balance: '90000000',
+  last_payment: { amount: '10000000', time: '1736640969331' }
+}
+TX Validity Start: 1736641309714
+TX Validity End: 1736642209714
+INFO: Defining Base Asset
+Base Token:
+name: 54657374546f6b656e
+policy: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368
+asset: f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e
+quantity: 1
+INFO: Defining Derivative Asset
+Collateral Token:
+name: CollateralToken
+policy: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82
+asset: d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82436f6c6c61746572616c546f6b656e
+quantity: 1
+INFO: Querying UTXO inputs
+Base Asset UTXO (Script):
+[
+  {
+    txHash: '3ad317745d2e3a997c3aa3519e629af72ebe7f56a663eaa9da91f6805de5d6f1',
+    outputIndex: 0,
+    address: 'addr_test1wr2epdfncjqzd27l2gc4rrtjukycqyacgyz8cvrxhuhhmqs3amznn',
+    assets: {
+      lovelace: 11491260n,
+      f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab97336854657374546f6b656e: 1n
+    },
+    datumHash: undefined,
+    datum: 'd8799fd8799f581c96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764ffd8799f581cf015b9d74fa095feac57f8048dc342daa77aa102f58c035fab9733684954657374546f6b656e01ffd8799f1a05f5e1001903201a000805200ad8799f1b0000019457de3a73ffd8799f1a004c4b40000000d87a80ffff1a055d4a80d8799fd8799f1a009896801b0000019457de3a73ffffff',
+    scriptRef: undefined
+  }
+]
+Collateral Asset UTXO (User):
+[
+  {
+    txHash: 'f6d23afe99f95dcb0e76ad385cb240ce80ecb1da8f7fdab9796a92447ca8a329',
+    outputIndex: 1,
+    address: 'addr_test1qzn6x7cmln9w4j8zm9w997hqhwa5zxjjn2l2fzss276wjwsukh2j0ypzslvjquldzprhfmspxtj6v8s6d3axh9046ufsee7p4y',
+    assets: {
+      lovelace: 1185250n,
+      d590b533c48026abdf5231518d72e5898013b841047c3066bf2f7d82436f6c6c61746572616c546f6b656e: 1n
+    },
+    datumHash: undefined,
+    datum: undefined,
+    scriptRef: undefined
+  }
+]
+INFO: Configuring Datum
+Proposed Contract State:
+{
+  buyer: '96a2d305542550b248f3b796e93fe154000e859d2328502d3d4b1764',
+  base_asset: {
+    policy: 'f015b9d74fa095feac57f8048dc342daa77aa102f58c035fab973368',
+    asset_name: '54657374546f6b656e',
+    quantity: 1n
+  },
+  terms: {
+    principal: 100000000n,
+    apr: 800n,
+    frequency: 525600n,
+    installments: 10n,
+    time: 1736640969331n,
+    fees: {
+      late_fee: 5000000n,
+      transfer_fee_seller: 0n,
+      transfer_fee_buyer: 0n,
+      referral_fee: 0n,
+      referral_fee_addr: null
+    }
+  },
+  balance: 0n,
+  last_payment: { amount: 10000000n, time: 1736640969331n }
+}
+INFO: Building the TX
+INFO: Requesting TX signature
+INFO: Attempting to submit the transaction
+TX Hash: 2ff9319a78af30b012d734595c3daf91e04bfc614c37f544b59de899a13a691a
+INFO: Awaiting TX Settlement...
+TX Settled: true
+Details: Transaction completed successfully
+----------------------------------------
